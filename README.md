@@ -1,14 +1,27 @@
 # TikTok Ads MCP Server
 
-A local Model Context Protocol (MCP) server for TikTok Ads API integration. It lets MCP clients such as Claude Desktop connect to TikTok Ads, authenticate with a TikTok Business app, and use read-only tools for campaign lookup, ad group and ad inspection, performance reporting, audience breakdowns, advertiser info, pixels, and targeting locations.
+**Read your TikTok Ads account from Claude, in plain language, without giving an AI the ability to change anything.**
 
-## Hosted Option
+This is a local Model Context Protocol (MCP) server for the TikTok Ads Marketing API. It runs on your own machine over stdio and calls TikTok directly: your access token is stored on your own disk and is never sent to an AdsMCP server. It works with any MCP client that can start a local server — Claude Desktop, Claude Code, Cursor — and the configuration example below is for Claude Desktop.
 
-This repository is for users who want to run a local TikTok Ads MCP server.
+It exposes **20 read-only tools**: campaigns, ad groups and ads; campaign, ad group, ad and audience performance reports; custom audiences; advertiser info; pixels and pixel event stats; targeting locations; and a wasted-spend audit that walks all three in one call. There are no write tools. Nothing here can create, edit, pause or delete anything in your ad account, or spend money.
 
-If you do not want to install Python, manage dependencies, or configure a TikTok developer app, [AdsMCP](https://adsmcp.com) provides a hosted remote MCP server:
+Every tool is listed against the exact TikTok Marketing API endpoint behind it in the [Implementation Audit](#implementation-audit). Tools are listed only when they are wired to a real API call — this repository ships no placeholder or mock tools.
 
-[AdsMCP Remote MCP Server Setup Guide](https://adsmcp.com/onboarding)
+## Local or Hosted
+
+Two different things share the AdsMCP name. This repository is the local one.
+
+| | This repository (local) | [AdsMCP hosted](https://adsmcp.com) |
+| --- | --- | --- |
+| Runs | On your machine, over stdio | Remote MCP server, nothing to install |
+| Setup | Python, `uv`, your own TikTok developer app | Sign in with Google |
+| Tools | 20, read-only | 300+, covering the Marketing API |
+| Writes | None | Available on Pro, and only after the account owner turns them on |
+| Shopify | — | Orders joined to TikTok spend, for ROAS on real revenue |
+| Price | Free, MIT | Free trial, then paid |
+
+Use this repository if you want to read your own account locally and keep your token on your own disk. Use the hosted server if you do not want to install Python or register a TikTok developer app, or if you want an AI to make changes rather than only read: [AdsMCP Remote MCP Server Setup Guide](https://adsmcp.com/onboarding).
 
 The rest of this README covers the local setup.
 

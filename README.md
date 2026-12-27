@@ -1,27 +1,55 @@
 # TikTok Ads MCP Server
 
-**Read your TikTok Ads account from Claude, in plain language, without giving an AI the ability to change anything.**
+Find campaigns spending without conversions, compare weekly performance, and check Pixel activity from Claude Code, Claude Desktop, or Cursor.
 
-This is a local Model Context Protocol (MCP) server for the TikTok Ads Marketing API. It runs on your own machine over stdio and calls TikTok directly: your access token is stored on your own disk and is never sent to an AdsMCP server. It works with any MCP client that can start a local server — Claude Desktop, Claude Code, Cursor — and the configuration example below is for Claude Desktop.
+**[Run locally](#prerequisites)** · Free, MIT, 20 read-only tools. Your TikTok token stays on your machine. Requires Python, `uv`, and a TikTok developer app.
 
-It exposes **20 read-only tools**: campaigns, ad groups and ads; campaign, ad group, ad and audience performance reports; custom audiences; advertiser info; pixels and pixel event stats; targeting locations; and a wasted-spend audit that walks all three in one call. There are no write tools. Nothing here can create, edit, pause or delete anything in your ad account, or spend money.
+## Claude Code quick start (hosted)
 
-Every tool is listed against the exact TikTok Marketing API endpoint behind it in the [Implementation Audit](#implementation-audit). Tools are listed only when they are wired to a real API call — this repository ships no placeholder or mock tools.
+No developer app or Python required. The [14-day read-only trial](https://adsmcp.com/?utm_source=github&utm_medium=readme&utm_campaign=tiktok_ads_mcp_server&utm_content=hero_trial#pricing) covers one ad account and 100 calls per day.
+
+```bash
+claude mcp add --transport http adsmcp https://adsmcp.com/mcp
+```
+
+Run this once in your project. Open Claude Code there, type `/mcp`, select `adsmcp`, and sign in with Google. Follow the TikTok authorization link when prompted. [Claude Code setup guide](https://adsmcp.com/connect-tiktok-ads-to-claude/?utm_source=github&utm_medium=readme&utm_campaign=tiktok_ads_mcp_server&utm_content=claude_setup#claude-code)
+
+**Try this first**
+
+> Show my available TikTok ad accounts and ask which one to use. For the last 7 complete days in that account’s time zone, rank campaigns by spend. Show spend, clicks, and CTR for the top five. Use read-only tools.
+
+## Three workflows to try
+
+### 1. Explain a week-over-week change
+
+> Compare the last 7 complete days with the previous 7 in the same account. Show total spend and clicks for each week. Rank campaigns by absolute change in spend, show the signed difference in account currency, and flag new campaigns separately.
+
+### 2. Investigate wasted spend
+
+> For the last 7 complete days, find campaigns with spend, clicks, and zero reported conversions. Drill into the highest-spend match by ad group and then ad. Show the evidence at each level. Treat missing conversions as unknown. Suggest one check before changing any budget. Do not edit anything.
+
+Locally, `tiktok_ads_wasted_spend_audit` checks all three levels in one call.
+
+### 3. Check tracking before pausing ads
+
+> List my Pixels and ask which one to inspect. Compare its event counts for yesterday and the day before. Which events dropped while others stayed active? Separate missing data from reported zeros and suggest a tracking check before blaming the creative.
+
+Local tools: `tiktok_ads_get_pixel_list` and `tiktok_ads_get_pixel_event_stats`. See the [Implementation Audit](#implementation-audit) for the TikTok Marketing API endpoints.
 
 ## Local or Hosted
 
 Two different things share the AdsMCP name. This repository is the local one.
 
-| | This repository (local) | [AdsMCP hosted](https://adsmcp.com) |
+| | This repository (local) | [AdsMCP hosted](https://adsmcp.com/?utm_source=github&utm_medium=readme&utm_campaign=tiktok_ads_mcp_server&utm_content=comparison) |
 | --- | --- | --- |
 | Runs | On your machine, over stdio | Remote MCP server, nothing to install |
 | Setup | Python, `uv`, your own TikTok developer app | Sign in with Google |
-| Tools | 20, read-only | [245 TikTok Ads tools](https://adsmcp.com/tools/tiktok-ads/) · 121 read-only and 124 optional write tools |
+| Tools | 20, read-only | [245 TikTok Ads tools](https://adsmcp.com/tools/tiktok-ads/?utm_source=github&utm_medium=readme&utm_campaign=tiktok_ads_mcp_server&utm_content=tool_catalog) · 121 read-only and 124 optional write tools |
 | Writes | None | Pro and Agency, only after the account owner opts in |
 | Shopify | — | Orders joined to TikTok spend, for ROAS on real revenue |
 | Price | Free, MIT | 14-day free trial, then paid |
 
-Use this repository if you want to read your own account locally and keep your token on your own disk. Use the hosted server if you do not want to install Python or register a TikTok developer app, or if you want an AI to make changes rather than only read: [AdsMCP Remote MCP Server Setup Guide](https://adsmcp.com/onboarding).
+[Hosted setup for other MCP clients](https://adsmcp.com/onboarding/?utm_source=github&utm_medium=readme&utm_campaign=tiktok_ads_mcp_server&utm_content=onboarding)
 
 ### Hosted plans
 
@@ -32,7 +60,7 @@ Use this repository if you want to read your own account locally and keep your t
 | Pro | $79 | 10 | 2,000 | Optional writes |
 | Agency | Custom | 15 by default | 10,000 by default | Optional writes |
 
-[Hosted pricing and current limits](https://adsmcp.com/#pricing) apply to the remote service only. The rest of this README covers local setup.
+[Hosted pricing and current limits](https://adsmcp.com/?utm_source=github&utm_medium=readme&utm_campaign=tiktok_ads_mcp_server&utm_content=plans#pricing) apply to the remote service only. The rest of this README covers local setup.
 
 ## What This Server Does
 
@@ -130,6 +158,16 @@ You should see:
 ```text
 ok
 ```
+
+### Configure Claude Code locally
+
+After configuring your developer credentials, run this from the repository root on macOS or Linux. Choose this instead of the hosted command above to call TikTok directly from your machine.
+
+```bash
+claude mcp add --transport stdio tiktok-ads-local -- uv --directory "$PWD" run python run_server.py
+```
+
+Open Claude Code in the same project and follow the [authentication flow](#authentication-flow).
 
 ## Important: Use uv to Run the Server
 

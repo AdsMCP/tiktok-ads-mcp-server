@@ -16,14 +16,23 @@ Two different things share the AdsMCP name. This repository is the local one.
 | --- | --- | --- |
 | Runs | On your machine, over stdio | Remote MCP server, nothing to install |
 | Setup | Python, `uv`, your own TikTok developer app | Sign in with Google |
-| Tools | 20, read-only | 300+, covering the Marketing API |
-| Writes | None | Available on Pro, and only after the account owner turns them on |
+| Tools | 20, read-only | [245 TikTok Ads tools](https://adsmcp.com/tools/tiktok-ads/) · 121 read-only and 124 optional write tools |
+| Writes | None | Pro and Agency, only after the account owner opts in |
 | Shopify | — | Orders joined to TikTok spend, for ROAS on real revenue |
-| Price | Free, MIT | Free trial, then paid |
+| Price | Free, MIT | 14-day free trial, then paid |
 
 Use this repository if you want to read your own account locally and keep your token on your own disk. Use the hosted server if you do not want to install Python or register a TikTok developer app, or if you want an AI to make changes rather than only read: [AdsMCP Remote MCP Server Setup Guide](https://adsmcp.com/onboarding).
 
-The rest of this README covers the local setup.
+### Hosted plans
+
+| Plan | Monthly price (USD) | TikTok ad accounts | Tool calls per day | Access |
+| --- | --- | ---: | ---: | --- |
+| Free trial (14 days) | Free | 1 | 100 | Read-only |
+| Starter | $29 | 1 | 300 | Read-only |
+| Pro | $79 | 10 | 2,000 | Optional writes |
+| Agency | Custom | 15 by default | 10,000 by default | Optional writes |
+
+[Hosted pricing and current limits](https://adsmcp.com/#pricing) apply to the remote service only. The rest of this README covers local setup.
 
 ## What This Server Does
 
@@ -433,7 +442,7 @@ Fully quit and reopen Claude Desktop. On macOS, closing the window is not always
 - Do not commit `.env`, token files, App Secrets, or OAuth codes.
 - Keep `~/.tiktok_ads_mcp/tokens.json` private.
 - Use a TikTok developer app with only the permissions you need.
-- The current public MCP registry is read-only for TikTok Ads objects. Write operations are roadmap items and should be reviewed carefully before being exposed.
+- This local server is read-only. The hosted service requires an eligible plan and explicit account-owner approval to enable write tools.
 
 ## Development
 

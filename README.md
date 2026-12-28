@@ -328,7 +328,7 @@ This file is what lets the local MCP server call TikTok Marketing API after you 
 
 The local server stores tokens only for the TikTok account you authorize, and only so it can make authenticated TikTok API calls for that account.
 
-## Available Tools
+## Tools
 
 The local server currently exposes the following tools through its MCP registry.
 This list is the source of truth for the open-source package.

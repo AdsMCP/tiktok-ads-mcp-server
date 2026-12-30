@@ -10,9 +10,10 @@ No developer app or Python required. The [14-day read-only trial](https://adsmcp
 
 ```bash
 claude mcp add --transport http adsmcp https://adsmcp.com/mcp
+claude mcp login adsmcp
 ```
 
-Run this once in your project. Open Claude Code there, type `/mcp`, select `adsmcp`, and sign in with Google. Follow the TikTok authorization link when prompted. [Claude Code setup guide](https://adsmcp.com/connect-tiktok-ads-to-claude/?utm_source=github&utm_medium=readme&utm_campaign=tiktok_ads_mcp_server&utm_content=claude_setup#claude-code)
+Run both commands in your project directory. The second command opens your browser so you can sign in to AdsMCP with Google. When you’re ready to query your ad data, follow the TikTok authorization link to connect your TikTok Ads account. [Claude Code setup guide](https://adsmcp.com/connect-tiktok-ads-to-claude/?utm_source=github&utm_medium=readme&utm_campaign=tiktok_ads_mcp_server&utm_content=claude_setup#claude-code)
 
 **Try this first**
 
